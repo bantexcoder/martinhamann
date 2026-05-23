@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <title>Martin Hamann | Stream & Goals</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap');
+        
+        :root {
+            --bg: #050505;
+            --twitch: #9147ff;
+            --text: #e4e4e7;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .wrapper { max-width: 800px; width: 100%; }
+
+        /* Her er navnet fixet med lilla */
+        h1 { font-size: 2.5rem; text-align: center; margin-bottom: 30px; letter-spacing: -1px; text-transform: uppercase; }
+        .name-purple { color: var(--twitch); }
+
+        .box { 
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 20px;
+            padding: 20px;
+            backdrop-filter: blur(12px);
+            margin-bottom: 20px;
+        }
+
+        .stream { height: 450px; overflow: hidden; padding: 5px; }
+        iframe { width: 100%; height: 100%; border-radius: 16px; border: none; }
+
+        #goals-container { display: flex; flex-direction: column; gap: 8px; }
+
+        .goal-row {
+            display: flex;
+            align-items: center;
+            padding: 18px 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.05);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        /* "POP" effekt uden farveskift */
+        .goal-row:hover {
+            transform: scale(1.03);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .amt { font-weight: 900; margin-right: 25px; min-width: 60px; }
+
+        @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <h1>Martin <span class="name-purple">Hamann</span></h1>
+    
+    <div class="box stream">
+        <iframe id="twitch-frame" allowfullscreen="true"></iframe>
+    </div>
+    
+    <div class="box">
+        <h3 style="text-align: center; opacity: 0.6;">SUB-GOALS</h3>
+        <div id="goals-container"></div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('twitch-frame').src = `https://player.twitch.tv/?channel=martinhamann&parent=${window.location.hostname || 'localhost'}`;
+
+    const goals = [
+        {a: 400, t: "Frysepizza Speedrun ⌛"}, {a: 450, t: "Drik Pølsevand ⌛"},
+        {a: 500, t: "Cooking Stream ⌛"}, {a: 550, t: "Spiser et rå løg ⌛"},
+        {a: 600, t: "Mozzarella Sticks Challenge ⌛"}, {a: 650, t: "Drukstream ⌛"},
+        {a: 700, t: "24 Timers Stream"}, {a: 750, t: "Gaming Gauntlet"},
+        {a: 800, t: "IRL Frisør Stream"}, {a: 850, t: "Chili"},
+        {a: 900, t: "Tattoo (Chatten bestemmer)"}, {a: 950, t: "Surströmning"},
+        {a: 1000, t: "48 TIMERS SOVESTREAM"}, {a: 1500, t: "Gennemfører Elden Ring"},
+        {a: 2000, t: "Dono/Subathon"}
+    ];
+
+    const container = document.getElementById('goals-container');
+    goals.forEach((g, i) => {
+        const div = document.createElement('div');
+        div.className = 'goal-row';
+        div.style.animationDelay = (i * 0.05) + 's'; 
+        div.innerHTML = `<span class="amt">${g.a}</span><span>${g.t}</span>`;
+        container.appendChild(div);
+    });
+</script>
+</body>
+</html>
